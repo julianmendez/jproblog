@@ -10,7 +10,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu:24.04
 #    container:
 #      image: ubuntu:22.04
     strategy:
@@ -19,15 +19,6 @@ jobs:
         - 17.0.12
         - 21.0.5
     steps:
-    - name: Recompile dsharp for current runner
-      run: |
-        sudo apt-get update && sudo apt-get install -y build-essential git
-        git clone https://github.com /tmp/dsharp
-        make -C /tmp/dsharp
-        DSHARP_PATH=$(python3 -c "import problog, os; print(os.path.join(os.path.dirname(problog.__file__), 'bin', 'linux', 'dsharp'))")
-        cp /tmp/dsharp/dsharp "$DSHARP_PATH"
-        chmod +x "$DSHARP_PATH"
-
     - name: Check out
       uses: actions/checkout@v6
     - name: Set up Java
